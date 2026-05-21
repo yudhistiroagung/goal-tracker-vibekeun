@@ -1,73 +1,109 @@
-# React + TypeScript + Vite
+# React + Vite Enterprise Template
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, highly opinionated, and scalable base template for building React web applications. This template is designed with developer experience (DX) and enterprise-grade performance in mind.
 
-Currently, two official plugins are available:
+## 🚀 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Core**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vitejs.dev/)
+- **Package Manager**: [Bun](https://bun.sh/)
+- **Routing**: [TanStack Router](https://tanstack.com/router/latest) (Type-safe file-based routing)
+- **Styling**: [Tailwind CSS v3](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)
+- **State Management**:
+  - Client State: [Zustand](https://github.com/pmndrs/zustand)
+  - Server State/Caching: [TanStack Query](https://tanstack.com/query/latest) (React Query)
+- **Forms & Validation**: [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
+- **Testing**: [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/)
+- **Code Quality**: [Biome.js](https://biomejs.dev/) (Formatting & Linting) + [Husky](https://typicode.github.io/husky/) & [lint-staged](https://github.com/lint-staged/lint-staged) (Pre-commit hooks)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📦 Getting Started
 
-## Expanding the ESLint configuration
+### Prerequisites
+Make sure you have [Bun](https://bun.sh/) installed on your machine.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Installation
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. Clone or copy this template.
+2. Install the dependencies:
+   ```bash
+   bun install
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Development
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+To start the local development server:
+```bash
+bun run dev
+```
+This will start Vite on `http://localhost:5173/`.
+
+---
+
+## 🛠️ Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `bun run dev` | Starts the Vite development server. |
+| `bun run build` | Compiles TypeScript and builds the app for production. |
+| `bun run preview` | Boots up a local server to preview the production build. |
+| `bun run lint` | Runs Biome to check for linting errors. |
+| `bun run format` | Runs Biome to automatically format code and organize imports. |
+| `bun run test` | Runs the Vitest test suite. |
+| `bun run test:ui` | Runs the Vitest test suite with a UI dashboard. |
+| `bun run test:coverage` | Runs tests and generates a coverage report. |
+
+---
+
+## 📂 Project Structure
+
+This project uses a **Feature-Based Architecture**. Instead of grouping files by their type (e.g., all hooks together, all components together), files are grouped by their domain/feature. This keeps the codebase highly scalable and maintainable.
+
+```text
+src/
+├── assets/           # Static assets (images, fonts, global CSS)
+├── components/       # Shared, global UI components (shadcn/ui lives in components/ui/)
+├── config/           # Global configuration (e.g., environment variables, constants)
+├── features/         # 🌟 Feature-based modules (keeps domain-related code together)
+│   └── example/      # An example feature domain
+│       ├── api/      # Feature-specific API requests & React Query hooks
+│       ├── components# Feature-specific UI components
+│       ├── schemas/  # Feature-specific Zod schemas
+│       └── utils/    # Feature-specific utility functions
+├── hooks/            # Global shared React hooks
+├── lib/              # Third-party library configurations (e.g., tailwind `cn` utility)
+├── routes/           # TanStack Router file-based route definitions (pages)
+├── store/            # Global state management (Zustand slices)
+├── test/             # Global test setup files
+├── types/            # Global TypeScript type definitions
+└── utils/            # Pure utility helper functions
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 🧠 Architectural Guidelines
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Features Directory (`src/features/*`)**:
+   Whenever you are building a new part of the application (e.g., Authentication, Dashboard, User Profile), create a new folder inside `features/`. Keep everything strictly related to that feature inside its folder.
+   
+2. **Global vs Feature**:
+   If a component, hook, or utility is used across *multiple* features, it belongs in the global `src/components/`, `src/hooks/`, or `src/utils/` folders. Otherwise, keep it inside the specific `feature/` folder.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. **Routing (`src/routes/*`)**:
+   We use TanStack Router for file-based routing. The `routes/` directory acts purely as the glue that ties feature components to specific URLs. Avoid putting complex business logic in the route files; instead, import your feature components here.
+   - Run `bun run dev` or `bun run build` to auto-generate the `routeTree.gen.ts` file whenever you add/modify routes.
+
+4. **Code Quality**:
+   This project enforces code quality through Git Hooks. When you attempt to commit, `lint-staged` will automatically run Biome to format and lint your staged files. If there are errors, the commit will be blocked until they are resolved.
+
+---
+
+## 🎨 UI Components
+
+This project is pre-configured with **shadcn/ui**.
+
+To add a new component from shadcn/ui, run:
+```bash
+bunx shadcn@latest add <component-name>
 ```
+*Example:* `bunx shadcn@latest add dialog`
+
+The component will automatically be added to `src/components/ui/` and is ready to use.
