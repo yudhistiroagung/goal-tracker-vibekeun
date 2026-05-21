@@ -52,7 +52,7 @@ function TaskItem({
   goalName: string;
   onComplete: (score: number) => void;
 }) {
-  const [selectedScore, setSelectedScore] = useState<number>(3);
+  const [selectedScore, setSelectedScore] = useState<number | null>(null);
 
   return (
     <Card>
@@ -84,8 +84,9 @@ function TaskItem({
             </div>
           </div>
           <Button
-            onClick={() => onComplete(selectedScore)}
+            onClick={() => selectedScore && onComplete(selectedScore)}
             className="w-full sm:w-auto"
+            disabled={!selectedScore}
           >
             <CheckCircle2 className="mr-2 h-4 w-4" />
             Mark Complete
