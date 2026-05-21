@@ -8,83 +8,83 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router'
 
-import { Route as rootRouteImport } from './routes/__root';
+import { Route as rootRouteImport } from './routes/__root'
 
-const SettingsLazyRouteImport = createFileRoute('/settings')();
-const GoalsLazyRouteImport = createFileRoute('/goals')();
-const IndexLazyRouteImport = createFileRoute('/')();
+const SettingsLazyRouteImport = createFileRoute('/settings')()
+const GoalsLazyRouteImport = createFileRoute('/goals')()
+const IndexLazyRouteImport = createFileRoute('/')()
 
 const SettingsLazyRoute = SettingsLazyRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/settings.lazy').then((d) => d.Route));
+} as any).lazy(() => import('./routes/settings.lazy').then((d) => d.Route))
 const GoalsLazyRoute = GoalsLazyRouteImport.update({
   id: '/goals',
   path: '/goals',
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/goals.lazy').then((d) => d.Route));
+} as any).lazy(() => import('./routes/goals.lazy').then((d) => d.Route))
 const IndexLazyRoute = IndexLazyRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route));
+} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexLazyRoute;
-  '/goals': typeof GoalsLazyRoute;
-  '/settings': typeof SettingsLazyRoute;
+  '/': typeof IndexLazyRoute
+  '/goals': typeof GoalsLazyRoute
+  '/settings': typeof SettingsLazyRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexLazyRoute;
-  '/goals': typeof GoalsLazyRoute;
-  '/settings': typeof SettingsLazyRoute;
+  '/': typeof IndexLazyRoute
+  '/goals': typeof GoalsLazyRoute
+  '/settings': typeof SettingsLazyRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  '/': typeof IndexLazyRoute;
-  '/goals': typeof GoalsLazyRoute;
-  '/settings': typeof SettingsLazyRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexLazyRoute
+  '/goals': typeof GoalsLazyRoute
+  '/settings': typeof SettingsLazyRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/goals' | '/settings';
-  fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/goals' | '/settings';
-  id: '__root__' | '/' | '/goals' | '/settings';
-  fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths: '/' | '/goals' | '/settings'
+  fileRoutesByTo: FileRoutesByTo
+  to: '/' | '/goals' | '/settings'
+  id: '__root__' | '/' | '/goals' | '/settings'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexLazyRoute: typeof IndexLazyRoute;
-  GoalsLazyRoute: typeof GoalsLazyRoute;
-  SettingsLazyRoute: typeof SettingsLazyRoute;
+  IndexLazyRoute: typeof IndexLazyRoute
+  GoalsLazyRoute: typeof GoalsLazyRoute
+  SettingsLazyRoute: typeof SettingsLazyRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/settings': {
-      id: '/settings';
-      path: '/settings';
-      fullPath: '/settings';
-      preLoaderRoute: typeof SettingsLazyRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/goals': {
-      id: '/goals';
-      path: '/goals';
-      fullPath: '/goals';
-      preLoaderRoute: typeof GoalsLazyRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/goals'
+      path: '/goals'
+      fullPath: '/goals'
+      preLoaderRoute: typeof GoalsLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
-      id: '/';
-      path: '/';
-      fullPath: '/';
-      preLoaderRoute: typeof IndexLazyRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexLazyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -92,7 +92,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
   GoalsLazyRoute: GoalsLazyRoute,
   SettingsLazyRoute: SettingsLazyRoute,
-};
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
