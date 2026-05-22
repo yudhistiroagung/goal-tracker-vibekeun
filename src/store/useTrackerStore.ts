@@ -28,6 +28,7 @@ interface TrackerState {
   deleteGoal: (id: string) => void;
   addTask: (task: Omit<Task, 'id'>) => void;
   completeTask: (id: string, score: number) => void;
+  importData: (data: { goals: Goal[]; tasks: Task[] }) => void;
 }
 
 export const useTrackerStore = create<TrackerState>()(
@@ -80,6 +81,11 @@ export const useTrackerStore = create<TrackerState>()(
                 }
               : t,
           ),
+        })),
+      importData: (data) =>
+        set(() => ({
+          goals: data.goals,
+          tasks: data.tasks,
         })),
     }),
     {
